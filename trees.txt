@@ -1,0 +1,7 @@
+lesnoe Bereza 25 listvennoe 12.5
+lesnoe Sosna 40 hvoinoe 30.0
+plodovoe Yablonya 15 listvennoe 200.5 60
+lesnoe Dub 70 listvennoe 45.0
+plodovoe Grusha 20 listvennoe 150.0 45
+lesnoe El 35 hvoinoe 22.5
+plodovoe Sliva 10 listvennoe 80.0 30
