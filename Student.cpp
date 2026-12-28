@@ -1,55 +1,91 @@
 #include "Student.h"
 
-Student::Student(const char* FullName_,int course_, int group_):Person(FullName_),course(course_),group(group_) {}
+int Student::Id = 1;
+int Student::recordBookId = 1;
 
-Student::Student(const Student& other):Person(other),course(other.course),group(other.group){}
+Student::Student(const char* name_, int course_, const char* group_)
+    : id(Id++), recordBook(recordBookId++)
+{
+    name = new char[strlen(name_) + 1];
+    memcpy(name, name_, strlen(name_) + 1);
 
-Student::~Student() {
-	Person::~Person();
-	course = 0;
-	group = 0;
+    group = new char[strlen(group_) + 1];
+    memcpy(group, group_, strlen(group_) + 1);
+
+    course = course_;
+}
+
+Student::Student(const Student& other)
+    : id(other.id), recordBook(other.recordBook)
+{
+    name = new char[strlen(other.name) + 1];
+    memcpy(name, other.name, strlen(other.name) + 1);
+
+    group = new char[strlen(other.group) + 1];
+    memcpy(group, other.group, strlen(other.group) + 1);
+
+    course = other.course;
 }
 
 Student& Student::operator=(const Student& rhs) {
-	if (this != &rhs) {
-		Person::operator=(rhs);
-		course = rhs.course;
-		group = rhs.group;
-	}
-	return *this;
+    if (this != &rhs) {
+        delete[] name;
+        delete[] group;
+
+        name = new char[strlen(rhs.name) + 1];
+        memcpy(name, rhs.name, strlen(rhs.name) + 1);
+
+        group = new char[strlen(rhs.group) + 1];
+        memcpy(group, rhs.group, strlen(rhs.group) + 1);
+
+        course = rhs.course;
+    }
+    return *this;
 }
 
-Student::Student(Student&& other)noexcept :Person(other), course(other.course), group(other.group) {
-	other.course = 0;
-	other.group = 0;
+Student::~Student() {
+    delete[] name;
+    delete[] group;
+    name = nullptr;
+    group = nullptr;
 }
 
-Student& Student::operator=(Student&& rhs)noexcept {
-	if (this != &rhs) {
-		Person::operator=(rhs);
-		course = rhs.course;
-		group = rhs.group;
-		rhs.course = 0;
-		rhs.group = 0;
-	}
-	return *this;
+void Student::set_name(const char* name_) {
+    delete[] name;
+    name = new char[strlen(name_) + 1];
+    memcpy(name, name_, strlen(name_) + 1);
+}
+
+const char* Student::get_name() const {
+    return name;
 }
 
 void Student::set_course(int course_) {
-	course = course_;
-}
-int Student::get_course() {
-	return course;
+    course = course_;
 }
 
-void Student::set_group(int group_) {
-	group = group_;
-}
-int Student::get_group() {
-	return group;
+int Student::get_course() const {
+    return course;
 }
 
-std::ostream& operator<<(std::ostream& out, Student& it) {
-	out<< "Student:\n" << reinterpret_cast<const Person&>(it) << "course: " << it.course << '\n' << "group: " << it.group;
-	return out;
+void Student::set_group(const char* group_) {
+    delete[] group;
+    group = new char[strlen(group_) + 1];
+    memcpy(group, group_, strlen(group_) + 1);
+}
+
+const char* Student::get_group() const {
+    return group;
+}
+
+int Student::get_id() const {
+    return id;
+}
+
+int Student::get_recordBook() const {
+    return recordBook;
+}
+
+std::ostream& operator<<(std::ostream& out, const Student& it) {
+    return out << "ID: " << it.id<< "  Name: " << it.name<< "  Course: " << it.course<< "  Group: " << it.group<< "  RecordBook: " << it.recordBook<< '\n';
 }
